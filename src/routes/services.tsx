@@ -1,63 +1,67 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shield, Code, Server, Cloud, ArrowRight } from "lucide-react";
-import { SiteLayout } from "@/components/SiteLayout";
-import { SERVICES } from "@/lib/site-content";
+import { PageShell } from "@/components/PageShell";
+import { capabilities } from "@/lib/capabilities";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Fireball" },
-      { name: "description", content: "Cybersecurity, DevSecOps, infrastructure, and PaaS engineering services." },
-      { property: "og:title", content: "Services — Fireball" },
-      { property: "og:description", content: "Cybersecurity, DevSecOps, infrastructure, and PaaS engineering services." },
+      { title: "Services — Fireball Corp" },
+      { name: "description", content: "Software, security, infrastructure, integration, digital experience, automation and technology strategy for mission-critical environments." },
+      { property: "og:title", content: "Services — Fireball Corp" },
+      { property: "og:description", content: "Technology engineering from strategy to sustainment." },
     ],
   }),
   component: ServicesPage,
 });
 
-const ICONS = [Shield, Code, Server, Cloud];
+const services = capabilities;
 
 function ServicesPage() {
   return (
-    <SiteLayout>
-      <section className="border-b border-border bg-card/40 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">What We Build</p>
-          <h1 className="mt-3 text-5xl font-bold md:text-6xl">Services</h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Security-first engineering across the modern stack — from Zero Trust architectures to cloud-agnostic platforms.
+    <PageShell>
+      <section className="relative">
+        <div className="absolute inset-0 bg-grid opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+        <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-12">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ember)] mb-4">Services</p>
+          <h1 className="text-5xl md:text-6xl font-bold max-w-3xl leading-[1.05]">
+            Full-spectrum technology. <span className="text-gradient-ember">One mission at a time.</span>
+          </h1>
+          <p className="mt-6 text-lg text-muted-foreground max-w-2xl">
+            Nine complementary practice areas. One philosophy: solve the right problem, build securely, and deliver lasting value.
           </p>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl space-y-6 px-6">
-          {SERVICES.map((s, i) => {
-            const Icon = ICONS[i];
-            return (
-              <article key={s.key} className="grid gap-6 rounded-lg border border-border bg-card p-8 transition-all hover:border-primary md:grid-cols-[auto_1fr] md:gap-10">
-                <div className="flex h-16 w-16 items-center justify-center rounded-md bg-primary/10">
-                  <Icon className="h-8 w-8 text-primary" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold">{s.title}</h2>
-                  <p className="mt-3 text-muted-foreground">{s.body}</p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+      <section className="mx-auto max-w-7xl px-6 pb-24 grid gap-8 md:grid-cols-2">
+        {services.map((s) => (
+          <article key={s.title} className="relative p-8 md:p-10 rounded-2xl border border-border bg-card overflow-hidden group">
+            <s.icon className="h-9 w-9 text-[var(--ember)] mb-6" strokeWidth={1.5} />
+            <h2 className="text-2xl font-semibold mb-3">{s.title}</h2>
+            <p className="text-muted-foreground leading-relaxed mb-6">{s.desc}</p>
+            <ul className="space-y-2 text-sm">
+              {s.bullets.map((b) => (
+                <li key={b} className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-[var(--ember)]" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </section>
 
-      <section className="border-t border-border py-20">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Have a mission in mind?</h2>
-          <p className="mt-4 text-muted-foreground">Let's scope it together.</p>
-          <Link to="/contact" className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
-            Contact Us <ArrowRight className="h-4 w-4" />
-          </Link>
+      <section className="mx-auto max-w-7xl px-6 pb-24">
+        <div className="rounded-2xl border border-border p-10 md:p-16 bg-gradient-to-br from-card to-background relative overflow-hidden">
+          <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[var(--ember)]/20 blur-3xl" />
+          <div className="relative max-w-2xl">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Have a mission in mind?</h2>
+            <p className="text-muted-foreground mb-8">Tell us about the mission, the challenge and the desired outcome. Let’s explore the right approach together.</p>
+            <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground font-medium glow-ember">
+              Start a conversation
+            </Link>
+          </div>
         </div>
       </section>
-    </SiteLayout>
+    </PageShell>
   );
 }
